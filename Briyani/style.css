@@ -1,0 +1,206 @@
+/*Reset and dark theme setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #030304; /* Professional deep black background like reels */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.main-container {
+    text-align: center;
+    position: relative;
+}
+
+.project-title {
+    color: #e2e2e2;
+    font-size: 2.6rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* অ্যানিমেশন জোন কন্টেইনার */
+.cooking-zone {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* লাইভ মশলা ওড়ার ক্যানভাস লেয়ার */
+#cookingCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4; /* ক্যানভাস থাকবে বিরিয়ানির ঠিক ওপরে */
+    pointer-events: none;
+}
+
+/* --- ব্যাকগ্রাউন্ড শেফ হ্যাট (Chef Hat) --- */
+.chef-hat-bg {
+    position: absolute;
+    top: 15%;
+    opacity: 0.05; /* একদম হালকা ঝাপসা ব্যাকগ্রাউন্ড লুক */
+    filter: blur(3px);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hat-top {
+    width: 140px;
+    height: 110px;
+    background-color: #ffffff;
+    border-radius: 50% 50% 40% 40%;
+    position: relative;
+}
+
+.hat-top::before, .hat-top::after {
+    content: '';
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 50%;
+}
+.hat-top::before { width: 90px; height: 90px; top: -30px; left: -20px; }
+.hat-top::after { width: 90px; height: 90px; top: -30px; right: -20px; }
+
+.hat-band {
+    width: 110px;
+    height: 35px;
+    background-color: #ffffff;
+    border-radius: 4px;
+    margin-top: -5px;
+}
+
+/* --- রাজকীয় বিরিয়ানির হাঁড়ি (Handi) --- */
+.biryani-handi {
+    position: relative;
+    width: 340px;
+    height: 180px;
+    z-index: 3;
+    margin-top: 80px;
+    animation: handiSimmer 4s ease-in-out infinite alternate;
+}
+
+/* হাঁড়ির রিম বা মুখের চারপাশ */
+.handi-rim {
+    position: absolute;
+    width: 356px;
+    height: 32px;
+    background: linear-gradient(to right, #5c3317, #c58b53, #8c532b, #c58b53, #5c3317);
+    border: 1px solid #4a2810;
+    top: -28px;
+    left: -8px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    z-index: 5;
+}
+
+/* তামা/ব্রোঞ্জের খোদাই করা মেইন পাত্রের বডি */
+.handi-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 30%, #bd7a42 0%, #7c4419 45%, #421e05 90%);
+    border-radius: 5px 5px 170px 170px;
+    box-shadow: inset 0 -20px 40px rgba(0,0,0,0.8), 0 15px 35px rgba(0,0,0,0.7);
+    border-bottom: 4px solid #361803;
+}
+
+/* পাত্রের ভেতরে রান্না হওয়া আসল বিরিয়ানি লেয়ার */
+.cooked-rice {
+    position: absolute;
+    width: 334px;
+    height: 65px;
+    background: radial-gradient(circle at 50% 50%, #ffe066 10%, #ff9900 50%, #995c00 100%);
+    top: -22px;
+    left: 3px;
+    border-radius: 50%;
+    z-index: 4;
+    overflow: hidden;
+    box-shadow: inset 0 6px 12px rgba(0,0,0,0.6);
+}
+
+/* বিরিয়ানির মাটন/চিকেন পিস */
+.mutton-piece {
+    position: absolute;
+    background: linear-gradient(135deg, #592e0b 0%, #331a04 100%);
+    border-radius: 42% 55% 38% 48%;
+    box-shadow: inset -3px -3px 8px rgba(0,0,0,0.8), 0 3px 6px rgba(0,0,0,0.4);
+}
+.mutton-piece.m1 { width: 55px; height: 38px; top: 15px; left: 40px; transform: rotate(12deg); }
+.mutton-piece.m2 { width: 62px; height: 42px; top: 8px; left: 220px; transform: rotate(-20deg); }
+.mutton-piece.m3 { width: 50px; height: 35px; top: 22px; left: 135px; transform: rotate(45deg); }
+
+/* বিরিয়ানির বড় আলু */
+.alu-piece {
+    position: absolute;
+    width: 55px;
+    height: 42px;
+    background: radial-gradient(circle at 40% 40%, #cca300 0%, #806600 100%);
+    border-radius: 50% 45% 55% 40%;
+    top: 12px;
+    left: 95px;
+    transform: rotate(-15deg);
+    box-shadow: inset -2px -2px 6px rgba(0,0,0,0.5), 0 3px 5px rgba(0,0,0,0.3);
+}
+
+/* পুদিনা পাতা গ্রিন টাচ */
+.mint-leaf {
+    position: absolute;
+    background: #2e7d32;
+    border-radius: 2px 50% 2px 50%;
+    width: 15px;
+    height: 10px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.mint-leaf.leaf1 { top: 20px; left: 195px; transform: rotate(30deg); }
+.mint-leaf.leaf2 { top: 35px; left: 80px; transform: rotate(-45deg); }
+
+/* --- পাত্রের নিচের ম্যাজিক গোল্ডেন লাভা গ্লো --- */
+.bottom-fire-glow {
+    position: absolute;
+    width: 260px;
+    height: 40px;
+    background: radial-gradient(ellipse at 50% 50%, #ff8c00 0%, rgba(255,69,0,0.4) 50%, rgba(0,0,0,0) 80%);
+    bottom: -30px;
+    left: 40px;
+    mix-blend-mode: screen;
+    animation: firePulse 2s infinite alternate;
+}
+
+/* --- অ্যানিমেশন কিফ্রেম লজিক --- */
+@keyframes handiSimmer {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-6px); } /* হালকা হালকা ফুটন্ত মুভমেন্ট */
+}
+
+@keyframes firePulse {
+    0% { transform: scale(0.9); opacity: 0.6; filter: blur(5px); }
+    100% { transform: scale(1.15); opacity: 1; filter: blur(2px); }
+}
+
+/* নিচের সাবটাইটেল */
+.project-subtitle {
+    color: #55555c;
+    font-size: 1.3rem;
+    font-style: italic;
+    margin-top: 45px;
+    letter-spacing: 1px;
+}
